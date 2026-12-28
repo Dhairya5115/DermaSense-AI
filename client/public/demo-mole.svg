@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Illustrated close-up of a mole on skin">
+  <defs>
+    <radialGradient id="skin" cx="46%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#e8bb98" />
+      <stop offset="55%" stop-color="#dca883" />
+      <stop offset="100%" stop-color="#c18b68" />
+    </radialGradient>
+    <radialGradient id="mole" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#6b4530" />
+      <stop offset="55%" stop-color="#4a2c1d" />
+      <stop offset="100%" stop-color="#33200f" />
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c98f6b" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#c98f6b" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blur8" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="blur2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
+  </defs>
+
+  <!-- Skin surface -->
+  <rect width="600" height="600" fill="url(#skin)" />
+  <ellipse cx="300" cy="300" rx="230" ry="200" fill="#f3cfae" opacity="0.35" filter="url(#blur8)" />
+
+  <!-- Soft pore texture -->
+  <g fill="#b07a58" opacity="0.22">
+    <circle cx="92" cy="128" r="3" /><circle cx="150" cy="86" r="2.4" /><circle cx="230" cy="140" r="2.8" />
+    <circle cx="480" cy="118" r="3" /><circle cx="530" cy="210" r="2.4" /><circle cx="422" cy="74" r="2.2" />
+    <circle cx="80" cy="330" r="2.6" /><circle cx="128" cy="452" r="3" /><circle cx="222" cy="520" r="2.4" />
+    <circle cx="486" cy="470" r="2.8" /><circle cx="540" cy="356" r="2.4" /><circle cx="418" cy="532" r="2.6" />
+    <circle cx="330" cy="76" r="2.2" /><circle cx="70" cy="232" r="2.2" /><circle cx="532" cy="520" r="2.2" />
+  </g>
+  <g fill="#f7dcc4" opacity="0.35">
+    <circle cx="182" cy="180" r="2.4" /><circle cx="410" cy="168" r="2.2" /><circle cx="146" cy="384" r="2.4" />
+    <circle cx="452" cy="388" r="2.2" /><circle cx="286" cy="508" r="2.2" /><circle cx="498" cy="286" r="2.2" />
+  </g>
+
+  <!-- Fine vellus hair hints -->
+  <g stroke="#a57353" stroke-width="1.3" stroke-linecap="round" opacity="0.28" fill="none">
+    <path d="M118 286 q10 -12 22 -8" /><path d="M476 258 q12 -10 22 -4" />
+    <path d="M156 430 q6 -10 16 -10" /><path d="M436 440 q8 -10 18 -8" />
+    <path d="M314 116 q4 -10 14 -12" /><path d="M268 478 q8 -8 18 -6" />
+  </g>
+
+  <!-- Mole halo + body (slightly irregular but benign-looking edge) -->
+  <ellipse cx="300" cy="304" rx="92" ry="86" fill="url(#halo)" filter="url(#blur8)" />
+  <path
+    d="M300 214
+       C346 212 388 242 392 288
+       C396 330 380 366 344 384
+       C316 397 282 396 252 382
+       C214 364 204 328 208 288
+       C212 246 252 216 300 214 Z"
+    fill="url(#mole)"
+    filter="url(#blur2)"
+  />
+  <!-- Slight border softness + surface detail -->
+  <path
+    d="M300 222
+       C341 220 379 246 384 288
+       C388 326 373 359 341 376
+       C315 388 283 387 256 374
+       C222 358 212 324 216 288
+       C220 250 256 224 300 222 Z"
+    fill="none" stroke="#2c1a0e" stroke-width="5" opacity="0.35"
+  />
+  <ellipse cx="272" cy="270" rx="30" ry="20" fill="#8a5a3c" opacity="0.35" filter="url(#blur8)" />
+  <g fill="#231207" opacity="0.55">
+    <circle cx="274" cy="284" r="5" /><circle cx="326" cy="300" r="4" /><circle cx="292" cy="340" r="4.5" />
+    <circle cx="340" cy="342" r="3.2" /><circle cx="256" cy="322" r="3.4" />
+  </g>
+  <!-- Tiny raised highlight -->
+  <ellipse cx="284" cy="262" rx="14" ry="7" fill="#b07c58" opacity="0.45" filter="url(#blur2)" />
+
+  <!-- Ruler ticks along bottom (close-up framing) -->
+  <g stroke="#fff" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round">
+    <path d="M180 556 h240" opacity="0.35" />
+    <path d="M180 548 v16" /><path d="M240 550 v12" /><path d="M300 546 v18" /><path d="M360 550 v12" /><path d="M420 548 v16" />
+    <path d="M40 40 v24 M40 40 h24" fill="none" />
+    <path d="M560 40 h-24 M560 40 v24" fill="none" />
+    <path d="M40 560 v-24 M40 560 h24" fill="none" />
+    <path d="M560 560 h-24 M560 560 v-24" fill="none" />
+  </g>
+</svg>

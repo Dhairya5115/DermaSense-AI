@@ -1,0 +1,54 @@
+# Render Blueprint for the DermaSense AI backend (Express API).
+# Docs: https://render.com/docs/blueprint-spec
+#
+# In the Render Dashboard: New -> Blueprint -> connect this repository.
+# You will be prompted for the `sync: false` variables (MONGO_URI, Gemini and Cloudinary keys).
+# The frontend (client/) is deployed separately on Vercel.
+
+services:
+  - type: web
+    name: dermasense-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    # NODE_ENV=production makes npm omit devDependencies by default, but `tsc` is needed to build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # Auth: Render generates a random 256-bit secret on first deploy.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+
+      # CORS allowlist. `https://*.vercel.app` lets any Vercel deployment reach the API
+      # (including preview URLs) so the first deploy works with no extra step.
+      # After deploying on Vercel, replace this with your exact URL(s):
+      #   https://your-app.vercel.app,https://your-app-git-main-you.vercel.app
+      - key: CLIENT_URL
+        value: https://*.vercel.app
+
+      # MongoDB Atlas connection string, e.g.
+      # mongodb+srv://user:pass@cluster0.xxxxx.mongodb.net/dermasense?retryWrites=true&w=majority
+      - key: MONGO_URI
+        sync: false
+
+      # Google Gemini (optional: leave blank to use the built-in local AI fallback)
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+
+      # Cloudinary (strongly recommended on Render: the free service has an ephemeral disk,
+      # so locally stored /uploads photos disappear on every deploy or spin-down).
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
