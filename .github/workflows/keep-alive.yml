@@ -1,0 +1,35 @@
+name: Keep Render API awake
+
+# Render Free web services spin down after 15 minutes without inbound traffic.
+# Pinging the health endpoint every 5 minutes keeps the instance running.
+# Note: GitHub's scheduler can occasionally delay runs; pair this with a free
+# uptime monitor (UptimeRobot / cron-job.org) for extra reliability.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: keep-render-awake
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping DermaSense API health endpoint
+        run: |
+          set -uo pipefail
+          url="https://dermasense-ai-vl2b.onrender.com/api/health"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 90 "$url" || true)
+            echo "Attempt ${attempt}: HTTP ${code}"
+            if [ "$code" = "200" ]; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Health check did not return HTTP 200 after 3 attempts"
+          exit 1

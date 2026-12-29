@@ -294,7 +294,7 @@ Save - Render redeploys automatically. Only production (`NODE_ENV=production`) e
 ### Deployment notes
 
 - **Ephemeral disk:** Render's filesystem is wiped on every deploy, restart and free-tier spin-down. Keep Cloudinary configured so uploaded photos survive. Local `/uploads` mode is only a development fallback.
-- **Free tier cold starts:** Render Free web services spin down after 15 minutes without traffic and take roughly a minute to wake on the next request. Upgrade the Render instance to avoid this.
+- **Free tier cold starts:** Render Free web services spin down after 15 minutes without traffic and take roughly a minute to wake on the next request. This repo includes `.github/workflows/keep-alive.yml`, which pings `GET /api/health` every 5 minutes from GitHub Actions to keep one free instance awake (a free uptime monitor like UptimeRobot or cron-job.org works too). A server cannot wake itself once Render stops it, so the ping must come from outside. The 750 monthly free instance hours cover one always-awake service (~744 hours in a 31-day month); upgrade the Render instance for guaranteed always-on hosting without pings.
 - **Secrets:** all secrets live in Render's environment variables. Vercel only needs `NEXT_PUBLIC_API_URL` (which is public). Never commit `.env` files.
 - **Redeploys:** pushing to the connected branch auto-deploys both Render and Vercel. Changing environment variables requires a redeploy/restart to take effect (Vercel rebuild for `NEXT_PUBLIC_*` variables).
 - **Data resets:** re-running the seed script wipes production data; the demo admin analytics come from the seeded sample users and scans.
